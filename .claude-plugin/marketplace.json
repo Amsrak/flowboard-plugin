@@ -1,0 +1,14 @@
+{
+  "name": "flowboard",
+  "description": "Plugins for Flowboard, the design app for Mac, iPad and iPhone.",
+  "owner": {
+    "name": "Amsrak"
+  },
+  "plugins": [
+    {
+      "name": "flowboard",
+      "source": "./plugins/flowboard",
+      "description": "Work on the designs open in Flowboard on this Mac: read screens, change layers, check the design, and turn screens into SwiftUI."
+    }
+  ]
+}

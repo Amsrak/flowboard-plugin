@@ -1,0 +1,70 @@
+---
+name: design
+description: Read or change a design that is open in Flowboard (the Mac design app) through its tools. Use when the user asks to look at, restyle, lay out, add to or tidy screens, layers, colours, variables or styles in Flowboard, or says "in Flowboard", "my design", "this screen" or "the selected layer".
+---
+
+# Working on a Flowboard document
+
+Flowboard is a design app. Its tools act on the documents open on this Mac, live: the user
+sees each change happen, and each change is one step in Flowboard's undo.
+
+## Before anything else
+
+1. Call `list_documents`. It names the open documents, their pages and screens, and what the
+   user has selected. "This", "it" and "the selected layer" mean that selection.
+2. If the call fails to connect, Flowboard isn't running or agents aren't turned on. Tell the
+   user to open Flowboard and turn on **Settings ▸ Agents ▸ Let AI agents work on open
+   documents**, and stop. Don't retry in a loop.
+3. If no document is open, say so. There is no tool that opens or creates a document.
+
+## Reading
+
+- `get_layer_tree` gives an outline (ids, kinds, names, frames, text, fill colours). Start
+  there, on the screen in question, not the whole page.
+- `get_layers` gives every property of particular layers. Read a layer before patching
+  anything non-trivial on it, so the patch fits what is there.
+- `find_layers` finds by name, kind, text, colour, variable or shared style. Use it instead
+  of walking the tree by hand.
+- `get_variables` and `get_styles` say what design tokens and shared styles exist.
+
+## Changing
+
+- `update_layers` applies JSON Merge Patches. Style properties go inside `style`
+  (`{"style": {"cornerRadius": 12}}`), position and size inside `position` and `size`.
+  A list (fills, borders, shadows) is replaced whole, so send the full list.
+- `create_layers` makes new layers, with nested `children`. Put them inside the right frame,
+  and give them clear names: the name is what the user sees in the layer list.
+- `delete_layers` removes layers and everything in them. Only delete what the user asked to
+  have removed.
+- A layer's id, kind and place in the tree can't be patched.
+
+Batch related changes into one call where you can: one call is one undo step, so "make all
+the cards rounder" should be one `update_layers`, not ten.
+
+## Use the design system that is there
+
+Before inventing a colour or a text style, look. If the document has variables or shared
+styles, bind to them by name (`{"bindings": {"fill.0.color": "surface"}}`,
+`{"textStyle": "Heading"}`) rather than writing raw values. Match the spacing, radii and type
+sizes already used on neighbouring screens.
+
+Frames with a stack (`stack`) arrange their children themselves. To move something in a
+stack, change the stack's spacing, padding or alignment, or the child's `stackItem`; setting
+the child's `position` will be overridden.
+
+## Check your work
+
+After a visible change, call `render` on the screen and look at it. Layers can end up
+overlapping, clipped or off the frame in ways the numbers don't show. Fix what looks wrong
+before reporting.
+
+## Errors
+
+Tool errors are written to be acted on: they say which property or value was wrong and what
+to send instead. Nothing changes when a call fails. Correct the call; don't work around it.
+
+## Reporting
+
+Say what changed in the user's terms (which screen, which layers, what is different), and
+that each change can be undone in Flowboard. Mention anything you chose on their behalf, such
+as a colour or a size.

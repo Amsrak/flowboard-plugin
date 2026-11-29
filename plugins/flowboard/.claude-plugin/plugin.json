@@ -1,0 +1,33 @@
+{
+  "name": "flowboard",
+  "description": "Work on the designs open in Flowboard on this Mac: read screens, change layers, check the design, and turn screens into SwiftUI.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Amsrak"
+  },
+  "homepage": "https://github.com/rebeccaak-amsrak/flowboard-plugin",
+  "repository": "https://github.com/rebeccaak-amsrak/flowboard-plugin",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://github.com/rebeccaak-amsrak/flowboard-plugin/blob/main/PRIVACY.md",
+  "keywords": [
+    "design",
+    "flowboard",
+    "swiftui",
+    "mcp"
+  ],
+  "userConfig": {
+    "token": {
+      "title": "Access token",
+      "description": "The access token from Flowboard ▸ Settings ▸ Agents. Turn on “Let AI agents work on open documents” there first.",
+      "type": "string",
+      "sensitive": true,
+      "required": true
+    },
+    "port": {
+      "title": "Port",
+      "description": "The port Flowboard listens on, shown in Flowboard ▸ Settings ▸ Agents.",
+      "type": "string",
+      "default": "47321"
+    }
+  }
+}

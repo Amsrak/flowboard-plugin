@@ -1,0 +1,69 @@
+# Flowboard privacy policy
+
+Last updated: 29 November 2026
+
+Flowboard is a design app for Mac, iPad and iPhone, made by Amsrak. This policy covers the
+Flowboard app and the Flowboard plugin for Claude Code.
+
+## In short
+
+- Flowboard has no account, no analytics, no advertising and no tracking. We don't collect
+  information about you or how you use the app.
+- Your documents stay on your devices and, if you turn it on, in your own iCloud.
+- Something leaves your device only when you choose a feature that needs it: iCloud sync and
+  sharing, working with nearby devices, an online AI model you add your own key for, or an AI
+  agent you let in. Each is described below.
+
+## Your documents
+
+Documents are files on your device, in the places you save them. Amsrak never receives them.
+
+## iCloud sync and sharing
+
+If you turn on iCloud sync, documents are stored in your private iCloud database through
+Apple's CloudKit. If you share a document, the people you invite can read or edit it through
+iCloud. Apple holds this data under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
+Amsrak can't read it.
+
+## Nearby devices
+
+To edit a document together, or to play a prototype on another device, Flowboard looks for
+nearby Macs, iPads and iPhones on your local network. It asks for permission first. What it
+sends goes directly between your devices on that network, not to Amsrak.
+
+## AI assistant
+
+- **Apple's on-device model** runs on your device and sends nothing anywhere.
+- **Online models** (such as Anthropic, OpenAI, Google, xAI, OpenRouter, or a service you add)
+  are used only if you enter your own key for them. When you make a request, Flowboard sends
+  the provider the request and the parts of the document needed to answer it. That provider
+  handles it under its own privacy policy. Your keys are kept in the Keychain on your device.
+
+## AI agents and the Claude Code plugin
+
+Agents are off until you turn on **Settings ▸ Agents ▸ Let AI agents work on open documents**.
+Flowboard then accepts connections only from apps on the same Mac (127.0.0.1) that have the
+access token shown there. You can reset it at any time.
+
+An agent you connect, such as Claude Code, Claude Desktop, Cursor, Codex or Gemini CLI, can read
+and change your open documents. Whatever it reads is handled by that app and its AI provider
+under their own privacy policies. The Flowboard plugin for Claude Code only tells Claude Code
+how to reach Flowboard on your Mac. It collects nothing and sends nothing to Amsrak.
+
+## Photos, files and recordings
+
+Flowboard sees only the photos, videos and files you choose to add. Recordings of prototype
+playthroughs are saved on your device.
+
+## Children
+
+Flowboard isn't directed at children and doesn't knowingly collect anything from anyone.
+
+## Changes
+
+If this policy changes, the new version will be posted here with a new date.
+
+## Contact
+
+Questions about privacy: open an issue at
+[github.com/rebeccaak-amsrak/flowboard-plugin/issues](https://github.com/rebeccaak-amsrak/flowboard-plugin/issues).
