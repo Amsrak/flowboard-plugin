@@ -37,8 +37,19 @@ You don't have to call the skills by name. "Make the cards on the Home screen ro
 
 - Flowboard must be running, with a document open. Claude can't open or create documents.
 - Everything Claude changes appears live in Flowboard and is one undo step per change.
-- It works only on the Mac where Flowboard is running. The server listens on this Mac alone
-  and refuses requests without the token.
+- It works only on the Mac where Flowboard is running. Flowboard's server listens on this Mac
+  alone and refuses requests without the token.
+- Flowboard for Mac is needed, and so is Claude Code. The plugin doesn't work in Claude on the
+  web or in Cowork, which can't reach apps on your Mac.
+
+## What it runs
+
+Claude Code starts `server/bridge.sh`, a short shell script that uses only what comes with
+macOS (`/bin/sh`, `curl` and `plutil`). It passes each message between Claude Code and
+Flowboard's server at `http://127.0.0.1:<port>/mcp` on this Mac, with the access token, and
+does nothing else: it connects to nothing else, installs nothing and keeps nothing. The token
+reaches `curl` in a temporary file only you can read, deleted when the script ends. If
+Flowboard isn't open, the script tells Claude so, and Claude can say what to do.
 - If you press **Reset Access Token** in Flowboard, give the plugin the new one with
   `/plugin` ▸ flowboard ▸ configure.
 
