@@ -14,7 +14,7 @@ read screens, change layers, check a design, and turn a screen into SwiftUI in y
 In Claude Code:
 
 ```
-/plugin marketplace add rebeccaak-amsrak/flowboard-plugin
+/plugin marketplace add Amsrak/flowboard-plugin
 /plugin install flowboard@flowboard
 ```
 
@@ -46,6 +46,6 @@ You don't have to call the skills by name. "Make the cards on the Home screen ro
 
 The plugin collects nothing and sends nothing to Amsrak. It only tells Claude Code how to reach
 Flowboard on your Mac. Whatever Claude reads from your designs is handled by Claude Code and
-Anthropic under their own terms. See the [privacy policy](https://github.com/rebeccaak-amsrak/flowboard-plugin/blob/main/PRIVACY.md).
+Anthropic under their own terms. See the [privacy policy](https://github.com/Amsrak/flowboard-plugin/blob/main/PRIVACY.md).
 
 Released under the [MIT licence](LICENSE).

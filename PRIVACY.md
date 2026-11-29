@@ -66,4 +66,4 @@ If this policy changes, the new version will be posted here with a new date.
 ## Contact
 
 Questions about privacy: open an issue at
-[github.com/rebeccaak-amsrak/flowboard-plugin/issues](https://github.com/rebeccaak-amsrak/flowboard-plugin/issues).
+[github.com/Amsrak/flowboard-plugin/issues](https://github.com/Amsrak/flowboard-plugin/issues).

@@ -9,7 +9,7 @@ Plugins for Flowboard, the design app for Mac, iPad and iPhone.
 ## Install in Claude Code
 
 ```
-/plugin marketplace add rebeccaak-amsrak/flowboard-plugin
+/plugin marketplace add Amsrak/flowboard-plugin
 /plugin install flowboard@flowboard
 ```
 
