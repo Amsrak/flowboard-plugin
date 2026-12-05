@@ -27,6 +27,10 @@ become named colours.
 
 Treat that code as a faithful first draft, not the final file.
 
+If the user wants the prototype as an app of its own rather than a view in their project, call
+`export_xcode_project` instead: it returns a whole Xcode project (every linked screen, the flow
+between them and an app) to write into a new folder and open in Xcode.
+
 ## 4. Fit it to the project
 
 Read how the project is laid out before writing anything.
