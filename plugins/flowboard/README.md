@@ -7,7 +7,6 @@ read screens, change layers, check a design, and turn a screen into SwiftUI in y
 
 1. Open Flowboard on your Mac.
 2. Open **Settings ▸ Agents** and turn on **Let AI agents work on open documents**.
-3. Copy the **access token** shown there.
 
 ## Install
 
@@ -18,8 +17,14 @@ In Claude Code:
 /plugin install flowboard@flowboard
 ```
 
-You will be asked for the access token, and for the port if you changed it in Flowboard
-(the default is 47321). The token is kept by Claude Code, not written into your project.
+When it asks for an access token, leave it empty, and give the port only if you changed it
+in Flowboard (the default is 47321).
+
+The first time Claude uses Flowboard, Flowboard asks whether Claude Code may work on your
+designs, showing a short code. Choose **Allow** and Claude carries on. Flowboard lists it under
+**Settings ▸ Agents ▸ Paired Agents**, where **Remove** disconnects it.
+
+If you'd rather not pair, paste the access token from **Settings ▸ Agents** instead.
 
 ## What it adds
 
@@ -38,7 +43,7 @@ You don't have to call the skills by name. "Make the cards on the Home screen ro
 - Flowboard must be running, with a document open. Claude can't open or create documents.
 - Everything Claude changes appears live in Flowboard and is one undo step per change.
 - It works only on the Mac where Flowboard is running. Flowboard's server listens on this Mac
-  alone and refuses requests without the token.
+  alone, and reads or changes nothing for an agent you haven't allowed.
 - Flowboard for Mac is needed, and so is Claude Code. The plugin doesn't work in Claude on the
   web or in Cowork, which can't reach apps on your Mac.
 
@@ -46,12 +51,13 @@ You don't have to call the skills by name. "Make the cards on the Home screen ro
 
 Claude Code starts `server/bridge.sh`, a short shell script that uses only what comes with
 macOS (`/bin/sh`, `curl` and `plutil`). It passes each message between Claude Code and
-Flowboard's server at `http://127.0.0.1:<port>/mcp` on this Mac, with the access token, and
-does nothing else: it connects to nothing else, installs nothing and keeps nothing. The token
+Flowboard's server at `http://127.0.0.1:<port>/mcp` on this Mac, and does nothing else: it
+connects to nothing else and installs nothing. When it pairs, it keeps the token Flowboard gives
+it in `~/Library/Application Support/Flowboard Agent`, in a file only you can read. The token
 reaches `curl` in a temporary file only you can read, deleted when the script ends. If
 Flowboard isn't open, the script tells Claude so, and Claude can say what to do.
-- If you press **Reset Access Token** in Flowboard, give the plugin the new one with
-  `/plugin` ▸ flowboard ▸ configure.
+- If you pasted a token and then press **Reset Access Token** in Flowboard, give the plugin the
+  new one with `/plugin` ▸ flowboard ▸ configure, or leave it empty and pair.
 
 ## Privacy and licence
 

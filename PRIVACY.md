@@ -43,12 +43,14 @@ sends goes directly between your devices on that network, not to Amsrak.
 
 Agents are off until you turn on **Settings ▸ Agents ▸ Let AI agents work on open documents**.
 Flowboard then accepts connections only from apps on the same Mac (127.0.0.1) that have the
-access token shown there. You can reset it at any time.
+access token shown there, or that you allowed when they asked to pair. You can reset the token,
+or remove a paired agent, at any time.
 
 An agent you connect, such as Claude Code, Claude Desktop, Cursor, Codex or Gemini CLI, can read
 and change your open documents. Whatever it reads is handled by that app and its AI provider
 under their own privacy policies. The Flowboard plugin for Claude Code only tells Claude Code
-how to reach Flowboard on your Mac. It collects nothing and sends nothing to Amsrak.
+how to reach Flowboard on your Mac. When it pairs, it keeps the token Flowboard gives it in a
+file on your Mac that only you can read. It collects nothing and sends nothing to Amsrak.
 
 ## Photos, files and recordings
 

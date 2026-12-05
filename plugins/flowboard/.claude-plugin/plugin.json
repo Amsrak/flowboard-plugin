@@ -1,7 +1,7 @@
 {
   "name": "flowboard",
   "description": "Work on the designs open in Flowboard on this Mac: read screens, change layers, check the design, and turn screens into SwiftUI.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": {
     "name": "Amsrak"
   },
@@ -18,10 +18,10 @@
   "userConfig": {
     "token": {
       "title": "Access token",
-      "description": "The access token from Flowboard ▸ Settings ▸ Agents. Turn on “Let AI agents work on open documents” there first.",
+      "description": "Leave empty to pair: the first time Claude uses Flowboard, Flowboard asks you to allow it. Or paste the access token from Flowboard ▸ Settings ▸ Agents.",
       "type": "string",
       "sensitive": true,
-      "required": true
+      "required": false
     },
     "port": {
       "title": "Port",

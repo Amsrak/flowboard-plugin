@@ -13,8 +13,9 @@ Plugins for Flowboard, the design app for Mac, iPad and iPhone.
 /plugin install flowboard@flowboard
 ```
 
-First open Flowboard, go to **Settings ▸ Agents**, turn on **Let AI agents work on open
-documents** and copy the access token. The plugin asks for it when you install. See the
+First open Flowboard, go to **Settings ▸ Agents** and turn on **Let AI agents work on open
+documents**. When the plugin asks for an access token, leave it empty: the first time Claude
+uses Flowboard, Flowboard asks you to allow it, with a short code. See the
 [plugin's README](plugins/flowboard/README.md) for more.
 
 ## Privacy and licence
