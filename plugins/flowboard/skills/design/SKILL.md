@@ -36,6 +36,10 @@ sees each change happen, and each change is one step in Flowboard's undo.
   and give them clear names: the name is what the user sees in the layer list.
 - `delete_layers` removes layers and everything in them. Only delete what the user asked to
   have removed.
+- `make_3d_object` builds a 3D object (a mug, a trophy, a lamp) from parts: flat shapes
+  extruded into solids or revolved into round ones, each with a colour, material and lift,
+  in a 3D scene frame. Render it after, and fix parts with `update_layers`. A slightly
+  negative overall tilt shows the top.
 - A layer's id, kind and place in the tree can't be patched.
 
 Batch related changes into one call where you can: one call is one undo step, so "make all
