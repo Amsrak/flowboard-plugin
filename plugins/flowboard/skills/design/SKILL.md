@@ -48,6 +48,9 @@ sees each change happen, and each change is one step in Flowboard's undo.
   round a hole (a donut, a tyre), and `lowPoly` draws in flat facets.
   A 3D object turns with a number variable through `{"bindings": {"object3D.turn": "<variable>"}}`
   (also `object3D.tilt`, `.spin`, `.lift`); taps with `changeNumber` then turn it, as a dial.
+  `lights` on the object place up to four point or spot lights round it (colour, strength,
+  `x`/`y`/`lift` and reach), say a warm light on one side and a cool one behind; painted
+  keeps its own light. `zoom` (0.5 to 3) brings the camera closer or further.
 - Particles: `update_layers` with `{"prototype": {"particles": {"preset": "confetti"}}}` makes
   a layer give off sparkles, confetti, snow, bubbles, smoke or flames while the prototype plays,
   adding only what differs from the preset (`"burst": 80`, `"colors": ["#FFD84D"]`). For
