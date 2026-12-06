@@ -65,6 +65,9 @@ sees each change happen, and each change is one step in Flowboard's undo.
   `{"prototype": {"marquee": {"direction": "left", "speed": 60, "gap": 40}}}` makes a frame of logos or a line of
   words run for ever; `{"prototype": {"liquid": {"amount": 12, "scale": 140}}}` bends a layer like water; on the
   page itself `{"prototype": {"smoothScroll": true}}` eases scroll effects.
+- Screen changes: an interaction's `"transition": {"kind": "liquid"}` (ripples), `"blur"` or `"reveal"` (a circle
+  opening out) crosses to the next screen through an effect, beside `dissolve`, `push`, `slideIn`, `zoom`, `sheet`
+  and `smartAnimate`; give them a longer `"motion": {"duration": 0.7}`.
 - Grain: `{"style": {"noise": {"amount": 0.2, "size": 1}}}` lays film grain over a layer's
   fills, under what's inside it; add `"color"` for specks of one colour. Subtle (0.1 to 0.25)
   reads as texture on a gradient hero or a card.
