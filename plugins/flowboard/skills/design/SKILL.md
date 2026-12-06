@@ -55,6 +55,16 @@ sees each change happen, and each change is one step in Flowboard's undo.
   a layer give off sparkles, confetti, snow, bubbles, smoke or flames while the prototype plays,
   adding only what differs from the preset (`"burst": 80`, `"colors": ["#FFD84D"]`). For
   confetti on a tap, set `"autoplay": false` and give the button a tap with `playMotion` on it.
+- Motion tied to scrolling, for landing pages (layers directly on a tall page, or in a frame that scrolls):
+  `{"prototype": {"scrollEffect": {"start": 600, "distance": 300, "moveY": 40, "opacity": 0, "arrives": true}}}`
+  fades a layer in and up as the page reaches it (`arrives` plays the effect towards the design, not away).
+  `"pin": {"start": 1200, "distance": 900}` inside a scroll effect holds the layer in place for that stretch;
+  give a panel and the layers on it the same pin and stagger their `start`s inside it for a section that sticks.
+  In `motion`, `"playsInView": true` waits until the layer is scrolled into view, and on text
+  `"split": "words"` (or `"letters"`, `"lines"`) with `"stagger": 0.05` plays it piece by piece.
+  `{"prototype": {"marquee": {"direction": "left", "speed": 60, "gap": 40}}}` makes a frame of logos or a line of
+  words run for ever; `{"prototype": {"liquid": {"amount": 12, "scale": 140}}}` bends a layer like water; on the
+  page itself `{"prototype": {"smoothScroll": true}}` eases scroll effects.
 - Grain: `{"style": {"noise": {"amount": 0.2, "size": 1}}}` lays film grain over a layer's
   fills, under what's inside it; add `"color"` for specks of one colour. Subtle (0.1 to 0.25)
   reads as texture on a gradient hero or a card.
