@@ -55,7 +55,20 @@ sees each change happen, and each change is one step in Flowboard's undo.
   a layer give off sparkles, confetti, snow, bubbles, smoke or flames while the prototype plays,
   adding only what differs from the preset (`"burst": 80`, `"colors": ["#FFD84D"]`). For
   confetti on a tap, set `"autoplay": false` and give the button a tap with `playMotion` on it.
+- Grain: `{"style": {"noise": {"amount": 0.2, "size": 1}}}` lays film grain over a layer's
+  fills, under what's inside it; add `"color"` for specks of one colour. Subtle (0.1 to 0.25)
+  reads as texture on a gradient hero or a card.
+- Vector networks: a `path` layer with `"isNetwork": true` lets lines meet and branch at any
+  shared point, and fills every area they close in (a leaf with veins, a cube from its edges).
+  Points are 0 to 1 across and down the layer's box and need only `"point"`; lines sharing a
+  point join there. `"unfilled": [{"x", "y"}]` leaves the areas containing those points empty.
+  `get_layers` gives a path layer's shape as `"path"` and its place as `"location"`.
 - A layer's id, kind and place in the tree can't be patched.
+
+Building several screens: make the empty screen frames first, side by side at their final
+size. If you can run helpers in parallel, give each one a single frame to build inside, with
+the shared look (colours, type, spacing, variables and styles) written into every brief; then
+render the screens together and even out what doesn't match.
 
 Batch related changes into one call where you can: one call is one undo step, so "make all
 the cards rounder" should be one `update_layers`, not ten.
