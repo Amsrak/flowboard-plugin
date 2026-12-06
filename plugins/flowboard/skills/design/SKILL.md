@@ -42,6 +42,16 @@ sees each change happen, and each change is one step in Flowboard's undo.
   negative overall tilt shows the top. To make it move in prototypes (bobbing, a turntable,
   blades spinning, a lid opening on tap), give the object or a part `motion`; a part moves
   inside its scene. Change motion later with `update_layers` on `prototype.motion`.
+  `surfaceLayers` on a part lay a gradient, noise or stripes over its colour (a sunset sheen,
+  weathered stone, a striped awning); change them with `update_layers` on `object3D`.
+  `cutouts` cut shapes through a part (holes, slots, windows), `ring` spins a revolved part
+  round a hole (a donut, a tyre), and `lowPoly` draws in flat facets.
+  A 3D object turns with a number variable through `{"bindings": {"object3D.turn": "<variable>"}}`
+  (also `object3D.tilt`, `.spin`, `.lift`); taps with `changeNumber` then turn it, as a dial.
+- Particles: `update_layers` with `{"prototype": {"particles": {"preset": "confetti"}}}` makes
+  a layer give off sparkles, confetti, snow, bubbles, smoke or flames while the prototype plays,
+  adding only what differs from the preset (`"burst": 80`, `"colors": ["#FFD84D"]`). For
+  confetti on a tap, set `"autoplay": false` and give the button a tap with `playMotion` on it.
 - A layer's id, kind and place in the tree can't be patched.
 
 Batch related changes into one call where you can: one call is one undo step, so "make all
