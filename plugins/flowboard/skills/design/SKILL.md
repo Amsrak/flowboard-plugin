@@ -65,8 +65,8 @@ sees each change happen, and each change is one step in Flowboard's undo.
   `{"prototype": {"marquee": {"direction": "left", "speed": 60, "gap": 40}}}` makes a frame of logos or a line of
   words run for ever; `{"prototype": {"liquid": {"amount": 12, "scale": 140}}}` bends a layer like water; on the
   page itself `{"prototype": {"smoothScroll": true}}` eases scroll effects.
-- Screen changes: an interaction's `"transition": {"kind": "liquid"}` (ripples), `"blur"` or `"reveal"` (a circle
-  opening out) crosses to the next screen through an effect, beside `dissolve`, `push`, `slideIn`, `zoom`, `sheet`
+- Screen changes: an interaction's `"transition": {"kind": "liquid"}` (ripples), `"blur"`, `"flip"` (turns over like
+  a card; `"direction"` sets which way) or `"reveal"` (a circle opening out) crosses to the next screen through an effect, beside `dissolve`, `push`, `slideIn`, `zoom`, `sheet`
   and `smartAnimate`; give them a longer `"motion": {"duration": 0.7}`.
 - Buttons that do more: on a screen, `{"trigger": "afterDelay", "delay": 1, "repeats": true, "action": "changeNumber",
   "variable": "<id>", "value": 1}` counts a variable every second, and text `"00:{Seconds:02}"` shows it padded like a
