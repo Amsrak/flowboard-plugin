@@ -87,6 +87,11 @@ sees each change happen, and each change is one step in Flowboard's undo.
   to spring: a knob with `"moveX": -26, "arrives": true` drawn at its on position, a colour layer with
   `"opacity": 0, "arrives": true`. Keep the switch's own frame free of hover and pressed looks so its parts can move.
   For a picker, taps `setVariable` a number to 0, 1, 2 and a highlight follows it with `moveX`.
+- Checkboxes and counts: a layer may have several `tap` interactions; all that set, toggle or change a variable or
+  play motion run in order (conditions are checked before any runs), then the first that navigates. For a box that
+  counts: `changeNumber` +1 with `"condition": {"variable": "<flag>", "value": true, "isNegated": true}`,
+  `changeNumber` -1 with `"condition": {"variable": "<flag>", "value": true}`, then `toggleVariable`. Draw the ticked
+  look, and lay the empty look over it with `valueEffect` `{"low": 0, "high": 1, "scale": 0.2, "opacity": 0}`.
 - Grain: `{"style": {"noise": {"amount": 0.2, "size": 1}}}` lays film grain over a layer's
   fills, under what's inside it; add `"color"` for specks of one colour. Subtle (0.1 to 0.25)
   reads as texture on a gradient hero or a card.
