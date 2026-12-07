@@ -77,6 +77,11 @@ sees each change happen, and each change is one step in Flowboard's undo.
   makes a layer stretch towards a press and settle back, for soft glass. For a button that
   morphs (a round button growing into a wide one), put a layer of the same name on both screens and link them with
   `"kind": "smartAnimate"` and a spring `motion`.
+- Sliders: make a thumb with `{"prototype": {"drag": {"axis": "horizontal", "release": "stay", "staysInParent": true,
+  "value": {"variable": "<number variable id>", "from": 0, "to": 100, "step": 1}}}}` inside a track frame; dragging it
+  sets the number. Any layer follows a number with `{"prototype": {"valueEffect": {"variable": "<id>", "low": 0,
+  "high": 100, "growX": 0, "arrives": true}}}` (a bar that fills; also `moveX`, `moveY`, `scale`, `opacity`,
+  `rotation`). Draw followers as they look at the high end and start the variable there. Show it in text as `{Name}`.
 - Grain: `{"style": {"noise": {"amount": 0.2, "size": 1}}}` lays film grain over a layer's
   fills, under what's inside it; add `"color"` for specks of one colour. Subtle (0.1 to 0.25)
   reads as texture on a gradient hero or a card.
