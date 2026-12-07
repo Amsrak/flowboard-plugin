@@ -68,6 +68,15 @@ sees each change happen, and each change is one step in Flowboard's undo.
 - Screen changes: an interaction's `"transition": {"kind": "liquid"}` (ripples), `"blur"` or `"reveal"` (a circle
   opening out) crosses to the next screen through an effect, beside `dissolve`, `push`, `slideIn`, `zoom`, `sheet`
   and `smartAnimate`; give them a longer `"motion": {"duration": 0.7}`.
+- Buttons that do more: on a screen, `{"trigger": "afterDelay", "delay": 1, "repeats": true, "action": "changeNumber",
+  "variable": "<id>", "value": 1}` counts a variable every second, and text `"00:{Seconds:02}"` shows it padded like a
+  clock. `{"trigger": "longPress", "hold": 1.2, …}` sets how long a press is held; pair it with
+  `{"trigger": "whilePressed", "action": "playMotion", "destination": "<bar id>"}` for a bar that fills while held.
+  `"transition": {"kind": "reveal"}` opens the next screen in a circle from the tapped layer.
+  `{"prototype": {"states": {"stretch": 1, "motion": {"curve": "spring", "response": 0.45, "dampingFraction": 0.55}}}}`
+  makes a layer stretch towards a press and settle back, for soft glass. For a button that
+  morphs (a round button growing into a wide one), put a layer of the same name on both screens and link them with
+  `"kind": "smartAnimate"` and a spring `motion`.
 - Grain: `{"style": {"noise": {"amount": 0.2, "size": 1}}}` lays film grain over a layer's
   fills, under what's inside it; add `"color"` for specks of one colour. Subtle (0.1 to 0.25)
   reads as texture on a gradient hero or a card.
