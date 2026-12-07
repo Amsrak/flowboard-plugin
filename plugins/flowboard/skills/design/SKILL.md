@@ -82,6 +82,11 @@ sees each change happen, and each change is one step in Flowboard's undo.
   sets the number. Any layer follows a number with `{"prototype": {"valueEffect": {"variable": "<id>", "low": 0,
   "high": 100, "growX": 0, "arrives": true}}}` (a bar that fills; also `moveX`, `moveY`, `scale`, `opacity`,
   `rotation`). Draw followers as they look at the high end and start the variable there. Show it in text as `{Name}`.
+- Switches and pickers: a tap with `"action": "toggleVariable"` flips an on-off variable, and layers follow it with
+  `valueEffect` using `"low": 0, "high": 1` plus `"motion": {"curve": "spring", "response": 0.35, "dampingFraction": 0.7}`
+  to spring: a knob with `"moveX": -26, "arrives": true` drawn at its on position, a colour layer with
+  `"opacity": 0, "arrives": true`. Keep the switch's own frame free of hover and pressed looks so its parts can move.
+  For a picker, taps `setVariable` a number to 0, 1, 2 and a highlight follows it with `moveX`.
 - Grain: `{"style": {"noise": {"amount": 0.2, "size": 1}}}` lays film grain over a layer's
   fills, under what's inside it; add `"color"` for specks of one colour. Subtle (0.1 to 0.25)
   reads as texture on a gradient hero or a card.
