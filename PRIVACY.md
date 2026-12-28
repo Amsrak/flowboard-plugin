@@ -1,6 +1,6 @@
 # Flowboard privacy policy
 
-Last updated: 29 November 2026
+Last updated: 28 December 2026
 
 Flowboard is a design app for Mac, iPad and iPhone, made by Amsrak. This policy covers the
 Flowboard app and the Flowboard plugin for Claude Code.
@@ -11,8 +11,8 @@ Flowboard app and the Flowboard plugin for Claude Code.
   information about you or how you use the app.
 - Your documents stay on your devices and, if you turn it on, in your own iCloud.
 - Something leaves your device only when you choose a feature that needs it: iCloud sync and
-  sharing, working with nearby devices, an online AI model you add your own key for, or an AI
-  agent you let in. Each is described below.
+  sharing, working with nearby devices, an online AI model you add your own key for, an AI
+  agent you let in, or uploading to App Store Connect. Each is described below.
 
 ## Your documents
 
@@ -30,6 +30,11 @@ Amsrak can't read it.
 To edit a document together, or to play a prototype on another device, Flowboard looks for
 nearby Macs, iPads and iPhones on your local network. It asks for permission first. What it
 sends goes directly between your devices on that network, not to Amsrak.
+
+**View on Phone** shows your prototype as a web page to phones on the same network that scan its
+QR code. It goes straight from your device to the phone and is not uploaded. The connection is not
+encrypted, so use it on a network you trust. Anyone on that network with the code can open the
+design until you stop showing it; each code works for one showing only.
 
 ## AI assistant
 
@@ -52,9 +57,19 @@ under their own privacy policies. The Flowboard plugin for Claude Code only tell
 how to reach Flowboard on your Mac. When it pairs, it keeps the token Flowboard gives it in a
 file on your Mac that only you can read. It collects nothing and sends nothing to Amsrak.
 
+## App Store Connect
+
+**Upload to App Store Connect** is used only if you add a key you made there. Flowboard then asks
+App Store Connect for your apps, their versions and their languages, and sends the screenshots and
+app previews you choose when you press Upload. They go straight from your device to Apple, which
+handles them under your agreement with it. The key is kept in the Keychain on your device and is
+used only with App Store Connect. You can remove it from the same sheet at any time. Amsrak
+receives none of this.
+
 ## Photos, files and recordings
 
-Flowboard sees only the photos, videos and files you choose to add. Recordings of prototype
+Flowboard sees only the photos, videos and files you choose to add. It adds a video to your
+photo library only when you choose Save to Photos. Recordings of prototype
 playthroughs are saved on your device.
 
 ## Children
