@@ -1,6 +1,6 @@
 # Flowboard privacy policy
 
-Last updated: 28 December 2026
+Last updated: 29 December 2026
 
 Flowboard is a design app for Mac, iPad and iPhone, made by Amsrak. This policy covers the
 Flowboard app and the Flowboard plugin for Claude Code.
@@ -11,8 +11,8 @@ Flowboard app and the Flowboard plugin for Claude Code.
   information about you or how you use the app.
 - Your documents stay on your devices and, if you turn it on, in your own iCloud.
 - Something leaves your device only when you choose a feature that needs it: iCloud sync and
-  sharing, working with nearby devices, an online AI model you add your own key for, an AI
-  agent you let in, or uploading to App Store Connect. Each is described below.
+  sharing, working with nearby devices, sharing over FaceTime, an online AI model you add your
+  own key for, an AI agent you let in, or uploading to App Store Connect. Each is described below.
 
 ## Your documents
 
@@ -35,6 +35,12 @@ sends goes directly between your devices on that network, not to Amsrak.
 QR code. It goes straight from your device to the phone and is not uploaded. The connection is not
 encrypted, so use it on a network you trust. Anyone on that network with the code can open the
 design until you stop showing it; each code works for one showing only.
+
+## FaceTime
+
+**Share Over FaceTime** sends the open document, and the changes each of you makes, to the people
+on your FaceTime call who join. It travels through Apple's SharePlay, not through Amsrak. Everyone
+who joins keeps a copy when it ends.
 
 ## AI assistant
 
